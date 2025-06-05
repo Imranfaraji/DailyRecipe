@@ -4,13 +4,38 @@ import {
   } from "react-router";
 import Root from "../Root/Root";
 import Home from "../../pages/Home/Home";
+import Login from "../../pages/Login/Login";
+import SignUp from "../../pages/Registation/SignUp";
+import AllRecipe from "../../pages/AllRecipe/AllRecipe";
+import AddRecipe from "../../pages/AddRecipe/AddRecipe";
+import MyRecipe from "../../pages/MyRecipe/MyRecipe";
 
  export const router = createBrowserRouter([
     {
       path: "/",
       element: <Root></Root>,
       children:[
-        {index:true, Component:Home},
+        {
+          index:true,
+           Component:Home
+        },
+
+        {path:'/login',Component:Login},
+
+        {path:'/signup',Component:SignUp},
+
+        {
+          path:'/allrecipe',
+          Component:AllRecipe
+        },
+        {
+          path:'/addrecipe',
+          Component:AddRecipe
+        },
+        {
+          path:'myrecipe',
+          Component:MyRecipe
+        }
       ]
     },
   ]);
