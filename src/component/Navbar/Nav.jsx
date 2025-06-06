@@ -1,67 +1,145 @@
-import React, { useContext, useState } from "react";
+import React, { useContext } from "react";
 import { AuthContext } from "../../assets/Context/AuthContext";
-import { Link, NavLink } from "react-router";
+import { Link,  NavLink } from "react-router";
 
 import { IoMdMenu } from "react-icons/io";
 
-
 const Nav = () => {
+  const user = useContext(AuthContext);
 
-  const user=useContext(AuthContext)
-  
-  console.log(user.name)
   return (
     <div className="w-full bg-gray-900   shadow-sm">
-        <nav className="flex items-center justify-between md:w-11/12 w-full px-1 md:px-0  mx-auto">
-    <div className="navbar ">
-      <div className="navbar-start">
-        <div className="dropdown">
-          <div tabIndex={0}  role="button" className="btn btn-ghost lg:hidden">
-            
-               <IoMdMenu  className="bg-white w-10 h-10 rounded-lg " />
-          
-
+      <nav className="flex items-center justify-between md:w-11/12 w-full px-1 md:px-0  mx-auto">
+        <div className="navbar ">
+          <div className="navbar-start">
+            <div className="dropdown">
+              <div
+                tabIndex={0}
+                role="button"
+                className="btn btn-ghost lg:hidden"
+              >
+                <IoMdMenu className="bg-white w-10 h-10 rounded-lg " />
+              </div>
+              <ul
+                tabIndex={0}
+                className=" flex justify-center gap-2 flex-col dropdown-content !bg-white dark:!bg-white z-50 rounded-box  mt-3 w-52 p-2 shadow"
+              >
+                <NavLink
+                  className={({ isActive }) =>
+                    isActive
+                      ? "bg-red-600 text-white text-sm font-bold italic px-4 py-2 rounded-xl"
+                      : "text-sm font-bold italic"
+                  }
+                  to={"/"}
+                >
+                  Home
+                </NavLink>
+                <NavLink
+                  className={({ isActive }) =>
+                    isActive
+                      ? "bg-red-600 text-white text-sm font-bold italic px-4 py-2 rounded-xl"
+                      : "text-sm font-bold italic"
+                  }
+                  to={"/allrecipe"}
+                >
+                  All-Recipe
+                </NavLink>
+                <NavLink
+                  className={({ isActive }) =>
+                    isActive
+                      ? "bg-red-600 text-white text-sm font-bold italic px-4 py-2 rounded-xl"
+                      : "text-sm font-bold italic"
+                  }
+                  to={"/addrecipe"}
+                >
+                  Add-Racipe
+                </NavLink>
+                <NavLink
+                  className={({ isActive }) =>
+                    isActive
+                      ? "bg-red-600 text-white text-sm font-bold italic px-4 py-2 rounded-xl"
+                      : "text-sm font-bold italic"
+                  }
+                  to={"/myrecipe"}
+                >
+                  My-Recipe
+                </NavLink>
+              </ul>
+            </div>
+            <Link to={"/"} className="flex items-center justify-center gap-2">
+              <img
+                className="h-12 w-12 rounded-full"
+                src="https://i.ibb.co/bjhyfDfz/Untitled-design-1.png"
+                alt=""
+              />
+              <h1 className="font-extrabold text-white italic text-2xl hidden md:flex">
+                Daily Recipe
+              </h1>
+            </Link>
           </div>
-          <ul
-            tabIndex={0}
-            className=" flex justify-center gap-2 flex-col dropdown-content !bg-white dark:!bg-white z-50 rounded-box  mt-3 w-52 p-2 shadow"
-          >
-            
-            
-             <NavLink className={({isActive})=>
-          isActive?"bg-red-600 text-white text-sm font-bold italic px-4 py-2 rounded-xl":"text-sm font-bold italic"} to={'/'}>Home</NavLink>
-          <NavLink className={({isActive})=>
-          isActive?"bg-red-600 text-white text-sm font-bold italic px-4 py-2 rounded-xl":"text-sm font-bold italic"} to={'/allrecipe'}>All-Recipe</NavLink>
-          <NavLink className={({isActive})=>
-          isActive?"bg-red-600 text-white text-sm font-bold italic px-4 py-2 rounded-xl":"text-sm font-bold italic"} to={'/addrecipe'}>Add-Racipe</NavLink>
-          <NavLink className={({isActive})=>
-          isActive?"bg-red-600 text-white text-sm font-bold italic px-4 py-2 rounded-xl":"text-sm font-bold italic"} to={'/myrecipe'}>My-Recipe</NavLink>
-          </ul>
+          <div className="navbar-center hidden lg:flex">
+            <ul className=" text-white space-x-2">
+              <NavLink
+                className={({ isActive }) =>
+                  isActive
+                    ? "bg-red-600 text-white text-sm font-bold italic px-4 py-2 rounded-xl"
+                    : "text-sm font-bold italic"
+                }
+                to={"/"}
+              >
+                Home
+              </NavLink>
+              <NavLink
+                className={({ isActive }) =>
+                  isActive
+                    ? "bg-red-600 text-white text-sm font-bold italic px-4 py-2 rounded-xl"
+                    : "text-sm font-bold italic"
+                }
+                to={"/allrecipe"}
+              >
+                All-Recipe
+              </NavLink>
+              <NavLink
+                className={({ isActive }) =>
+                  isActive
+                    ? "bg-red-600 text-white text-sm font-bold italic px-4 py-2 rounded-xl"
+                    : "text-sm font-bold italic"
+                }
+                to={"/addrecipe"}
+              >
+                Add-Racipe
+              </NavLink>
+              <NavLink
+                className={({ isActive }) =>
+                  isActive
+                    ? "bg-red-600 text-white text-sm font-bold italic px-4 py-2 rounded-xl"
+                    : "text-sm font-bold italic"
+                }
+                to={"/myrecipe"}
+              >
+                My-Recipe
+              </NavLink>
+            </ul>
+          </div>
+          <div className="navbar-end">
+            {(user && user.email) ? (
+              <div className="space-x-2 flex items-center">
+                <div className="avatar">
+                  <div className="ring-primary ring-offset-base-100 w-10 h-10 rounded-full ring-2 ring-offset-2">
+                    <img src="https://img.daisyui.com/images/profile/demo/spiderperson@192.webp" />
+                  </div>
+                </div>
+                <button className="btn bg-red-500 text-white border-none text-sm font-bold ">LogOut</button>
+              </div>
+            ) : (
+              <div className="space-x-2 flex items-center">
+                <Link className="btn bg-red-500 text-white border-none text-sm font-bold " to={'/login'}>LogIn</Link>
+                <Link className="btn bg-red-500 text-white border-none text-sm font-bold " to={'/registation'}>Registration</Link>
+              </div>
+            )}
+          </div>
         </div>
-        <Link to={'/'} className="flex items-center justify-center gap-2" >
-        <img className="h-15 w-15 rounded-full" src="https://i.ibb.co/G39Jvx7g/Untitled-design.png" alt="" />
-        <h1 className="font-extrabold text-white italic text-2xl hidden md:flex">Daily Recipe</h1>
-        </Link>
-      </div>
-      <div className="navbar-center hidden lg:flex">
-        <ul className=" text-white space-x-2">
-          <NavLink className={({isActive})=>
-          isActive?"bg-red-600 text-white text-sm font-bold italic px-4 py-2 rounded-xl":"text-sm font-bold italic"} to={'/'}>Home</NavLink>
-          <NavLink className={({isActive})=>
-          isActive?"bg-red-600 text-white text-sm font-bold italic px-4 py-2 rounded-xl":"text-sm font-bold italic"} to={'/allrecipe'}>All-Recipe</NavLink>
-          <NavLink className={({isActive})=>
-          isActive?"bg-red-600 text-white text-sm font-bold italic px-4 py-2 rounded-xl":"text-sm font-bold italic"} to={'/addrecipe'}>Add-Racipe</NavLink>
-          <NavLink className={({isActive})=>
-          isActive?"bg-red-600 text-white text-sm font-bold italic px-4 py-2 rounded-xl":"text-sm font-bold italic"} to={'/myrecipe'}>My-Recipe</NavLink>
-          
-        </ul>
-      </div>
-      <div className="navbar-end">
-        <a className="btn">Button</a>
-      </div>
-    </div>
-        </nav>
-
+      </nav>
     </div>
   );
 };

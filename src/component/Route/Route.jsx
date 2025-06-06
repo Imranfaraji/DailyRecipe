@@ -22,7 +22,7 @@ import MyRecipe from "../../pages/MyRecipe/MyRecipe";
 
         {path:'/login',Component:Login},
 
-        {path:'/signup',Component:SignUp},
+        {path:'/registation',Component:SignUp},
 
         {
           path:'/allrecipe',
