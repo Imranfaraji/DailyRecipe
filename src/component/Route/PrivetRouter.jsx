@@ -1,14 +1,15 @@
 import React, { useContext } from 'react';
 import { AuthContext } from '../../assets/Context/AuthContext';
-import { Navigate } from 'react-router';
+import { Navigate, useLocation } from 'react-router';
 
 const PrivetRouter = ({children}) => {
-    const [user,loading]=useContext(AuthContext)
+    const {user,loading}=useContext(AuthContext)
+    const location=useLocation()
    if(loading){
     return <span className="loading loading-bars loading-xl"></span>
    }
    if(!user){
-    return <Navigate to='/login'></Navigate>
+    return <Navigate state={location?.pathname} to='/login'></Navigate>
    }
    return children
 };

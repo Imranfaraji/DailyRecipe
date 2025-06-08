@@ -9,6 +9,7 @@ import SignUp from "../../pages/Registation/SignUp";
 import AllRecipe from "../../pages/AllRecipe/AllRecipe";
 import AddRecipe from "../../pages/AddRecipe/AddRecipe";
 import MyRecipe from "../../pages/MyRecipe/MyRecipe";
+import PrivetRouter from "./PrivetRouter";
 
  export const router = createBrowserRouter([
     {
@@ -30,11 +31,11 @@ import MyRecipe from "../../pages/MyRecipe/MyRecipe";
         },
         {
           path:'/addrecipe',
-          Component:AddRecipe
+          element:<PrivetRouter><AddRecipe></AddRecipe></PrivetRouter>
         },
         {
           path:'myrecipe',
-          Component:MyRecipe
+           element:<PrivetRouter><MyRecipe></MyRecipe></PrivetRouter>
         }
       ]
     },

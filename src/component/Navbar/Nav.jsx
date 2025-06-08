@@ -5,7 +5,13 @@ import { Link,  NavLink } from "react-router";
 import { IoMdMenu } from "react-icons/io";
 
 const Nav = () => {
-  const user = useContext(AuthContext);
+  const {user,handlesignOut} = useContext(AuthContext);
+
+  const handeleSignOut=()=>{
+    handlesignOut().then(()=>{
+      console.log('signOut successfully')
+    })
+  }
 
   return (
     <div className="w-full bg-gray-900   shadow-sm">
@@ -18,7 +24,7 @@ const Nav = () => {
                 role="button"
                 className="btn btn-ghost lg:hidden"
               >
-                <IoMdMenu className="bg-white w-10 h-10 rounded-lg " />
+                <IoMdMenu className="bg-white w-8 h-8 md:w-10 md:h-10 rounded-lg " />
               </div>
               <ul
                 tabIndex={0}
@@ -68,7 +74,7 @@ const Nav = () => {
             </div>
             <Link to={"/"} className="flex items-center justify-center gap-2">
               <img
-                className="h-12 w-12 rounded-full"
+                className="md:h-12 md:w-12 w-10 h-10 rounded-full"
                 src="https://i.ibb.co/bjhyfDfz/Untitled-design-1.png"
                 alt=""
               />
@@ -126,10 +132,10 @@ const Nav = () => {
               <div className="space-x-2 flex items-center">
                 <div className="avatar">
                   <div className="ring-primary ring-offset-base-100 w-10 h-10 rounded-full ring-2 ring-offset-2">
-                    <img src="https://img.daisyui.com/images/profile/demo/spiderperson@192.webp" />
+                    <img src={user.photoURL} />
                   </div>
                 </div>
-                <button className="btn bg-red-500 text-white border-none text-sm font-bold ">LogOut</button>
+                <button onClick={handeleSignOut} className="btn bg-red-500 text-white border-none text-sm font-bold ">LogOut</button>
               </div>
             ) : (
               <div className="space-x-2 flex items-center">

@@ -1,27 +1,44 @@
-import React, { useState } from 'react';
-import { AuthContext } from './AuthContext';
-
-const AuthProvider = ({children}) => {
-
-    const [user,setUser]=useState(null);
-    const [loading,setLoading]=useState(true)
+import React, { useEffect, useState } from "react";
+import { AuthContext } from "./AuthContext";
+import { GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signOut} from 'firebase/auth';
+import { auth } from "../../firebase/firebase.init";
 
 
 
+const AuthProvider = ({ children }) => {
+  const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(true);
 
-    const userInfo={
-             
-             user,loading
+  const createUserWithGoogle=()=>{
+    setLoading(true)
+        const Provider=new GoogleAuthProvider
+        return signInWithPopup(auth,Provider);
     }
 
+    const handlesignOut=()=>{
+      return signOut(auth)
+    }
 
-    return (
-        <AuthContext.Provider value={userInfo}>
-          {
-            children
-          }
-        </AuthContext.Provider>
-    );
+  useEffect(() => {
+    const unSubscribe = onAuthStateChanged (auth, (CurrentUser) => {
+      setUser(CurrentUser);
+      setLoading(false);
+    });
+    return () => {
+      unSubscribe();
+    };
+  }, []);
+
+  const userInfo = {
+    user,
+    loading,
+    createUserWithGoogle,
+    handlesignOut
+  };
+
+  return (
+    <AuthContext.Provider value={userInfo}>{children}</AuthContext.Provider>
+  );
 };
 
 export default AuthProvider;
