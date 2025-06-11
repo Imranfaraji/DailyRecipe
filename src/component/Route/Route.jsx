@@ -10,6 +10,7 @@ import AllRecipe from "../../pages/AllRecipe/AllRecipe";
 import AddRecipe from "../../pages/AddRecipe/AddRecipe";
 import MyRecipe from "../../pages/MyRecipe/MyRecipe";
 import PrivetRouter from "./PrivetRouter";
+import ResetPass from "../../pages/ResetPass/ResetPass";
 
  export const router = createBrowserRouter([
     {
@@ -36,6 +37,10 @@ import PrivetRouter from "./PrivetRouter";
         {
           path:'myrecipe',
            element:<PrivetRouter><MyRecipe></MyRecipe></PrivetRouter>
+        },
+        {
+          path:'/resetpass',
+          Component:ResetPass
         }
       ]
     },

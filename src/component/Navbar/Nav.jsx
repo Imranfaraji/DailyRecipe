@@ -3,13 +3,15 @@ import { AuthContext } from "../../assets/Context/AuthContext";
 import { Link,  NavLink } from "react-router";
 
 import { IoMdMenu } from "react-icons/io";
+import { toast } from "react-toastify";
 
 const Nav = () => {
   const {user,handlesignOut} = useContext(AuthContext);
+  console.log(user)
 
   const handeleSignOut=()=>{
     handlesignOut().then(()=>{
-      console.log('signOut successfully')
+      toast.error('signOut successfully')
     })
   }
 
