@@ -10,14 +10,18 @@ import {
 import { router } from './component/Route/Route.jsx';
 import AuthProvider from './assets/Context/AuthProvider.jsx';
 import { ToastContainer } from 'react-toastify';
-
+import TemeProvider from "./assets/ThemeContext/TemeProvider.jsx"
 
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <AuthProvider>
-      <RouterProvider router={router} />
+      <TemeProvider>
+        <>
+         <RouterProvider router={router} />
       <ToastContainer />
+        </>
+      </TemeProvider>
     </AuthProvider>
   </StrictMode>,
 )

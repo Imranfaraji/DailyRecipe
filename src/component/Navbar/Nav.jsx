@@ -4,10 +4,13 @@ import { Link,  NavLink } from "react-router";
 
 import { IoMdMenu } from "react-icons/io";
 import { toast } from "react-toastify";
+import { FaMoon, FaSun } from "react-icons/fa";
+import { ThemeContext } from "../../assets/ThemeContext/TemeProvider";
+
 
 const Nav = () => {
   const {user,handlesignOut} = useContext(AuthContext);
-  console.log(user)
+  const{theme,toggleTheme}=useContext(ThemeContext)
 
   const handeleSignOut=()=>{
     handlesignOut().then(()=>{
@@ -72,6 +75,16 @@ const Nav = () => {
                 >
                   My-Recipe
                 </NavLink>
+
+                <NavLink className='mt-10 px-2 '>
+                <button onClick={toggleTheme}>
+                  {
+                    theme==="light"?<FaMoon></FaMoon>
+                    :
+                    <FaSun></FaSun>
+                  }
+                </button>
+              </NavLink>
               </ul>
             </div>
             <Link to={"/"} className="flex items-center justify-center gap-2">
@@ -86,7 +99,7 @@ const Nav = () => {
             </Link>
           </div>
           <div className="navbar-center hidden lg:flex">
-            <ul className=" text-white space-x-2">
+            <ul className=" text-white  space-x-2">
               <NavLink
                 className={({ isActive }) =>
                   isActive
@@ -126,6 +139,16 @@ const Nav = () => {
                 to={"/myrecipe"}
               >
                 My-Recipe
+              </NavLink>
+
+              <NavLink className='mt-10 px-2 '>
+                <button onClick={toggleTheme}>
+                  {
+                    theme==="light"?<FaMoon></FaMoon>
+                    :
+                    <FaSun></FaSun>
+                  }
+                </button>
               </NavLink>
             </ul>
           </div>

@@ -1,24 +1,26 @@
-import React from "react";
+import React, { useContext } from "react";
 import { Link } from "react-router";
+import { ThemeContext } from "../../assets/ThemeContext/TemeProvider";
 
 const Banner = () => {
+  const {theme}=useContext(ThemeContext)
   return (
-    <div className=" w-full bg-red-100 flex items-center justify-center py-10">
+    <div className={`w-full flex items-center justify-center py-10 ${theme==="dark"?'bg-gray-700 text-white':'bg-red-100 text-red-600'}`}>
       <div className="carousel w-full md:w-11/12">
         <div
           id="slide1"
           className="carousel-item flex-col flex md:flex-row items-center justify-center gap-10  relative w-full"
         >
           <div className="space-y-2 text-center md:text-start p-2 md:p-0 ">
-            <h1 className="text-red-600 text-3xl font-extrabold italic">
+            <h1 className=" text-3xl font-extrabold italic">
               Discover New Recipe Every Day
             </h1>
-            <p className="font-bold text-sm text-gray-600">
+            <p className="font-bold text-sm t">
               Explore unique Cuisines and add you own signature dishes.
             </p>
 
             <Link
-              className="btn border-none bg-red-600 text-white text-sm font-semibold"
+              className="btn border-non  text-white text-sm bg-red-600 font-semibold"
               to={"/allrecipe"}
             >
               Explore Recipe
@@ -47,15 +49,15 @@ const Banner = () => {
           className="carousel-item flex-col flex md:flex-row items-center justify-center gap-10 relative w-full"
         >
           <div className="space-y-2 text-center md:text-start p-2 md:p-0 ">
-            <h1 className="text-red-600 text-3xl font-extrabold italic">
+            <h1 className=" text-3xl font-extrabold italic">
               Share Your Cooking Passion
             </h1>
-            <p className="font-bold text-sm text-gray-600">
+            <p className="font-bold text-sm t">
               Join a vibrant food-lover commiunity and inspire others
             </p>
 
             <Link
-              className="btn border-none bg-red-600 text-white text-sm font-semibold"
+              className="btn border-non text-white text-sm bg-red-600 font-semibold"
               to={"/addrecipe"}
             >
               Add Recipe
@@ -84,15 +86,15 @@ const Banner = () => {
           className="carousel-item flex-col flex md:flex-row items-center justify-center gap-10 relative w-full"
         >
           <div className="space-y-2 text-center md:text-start p-2 md:p-0 ">
-            <h1 className="text-red-600 text-3xl font-extrabold italic">
+            <h1 className=" text-3xl font-extrabold italic">
                Cook, Click & Inspire
             </h1>
-            <p className="font-bold text-sm text-gray-600">
+            <p className="font-bold text-sm t">
               Make your food famous with just one click.
             </p>
 
             <Link
-              className="btn border-none bg-red-600 text-white text-sm font-semibold"
+              className="btn border-non text-white text-sm bg-red-600 font-semibold"
               to={"/myrecipe"}
             >
               My Recipe
@@ -121,15 +123,15 @@ const Banner = () => {
           className="carousel-item flex-col flex md:flex-row items-center justify-center gap-10 relative w-full"
         >
           <div className="space-y-2 text-center md:text-start p-2 md:p-0 ">
-            <h1 className="text-red-600 text-3xl font-extrabold italic">
+            <h1 className=" text-3xl font-extrabold italic">
               Share Your Cooking Passion
             </h1>
-            <p className="font-bold text-sm text-gray-600">
+            <p className="font-bold text-sm t">
               Join a vibrant food-lover commiunity and inspire others
             </p>
 
             <Link
-              className="btn border-none bg-red-600 text-white text-sm font-semibold"
+              className="btn border-non text-white text-sm bg-red-600 font-semibold"
               to={"/addrecipe"}
             >
               Add Recipe
