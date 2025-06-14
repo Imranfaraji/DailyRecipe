@@ -3,8 +3,11 @@ import { FaRegEye, FaRegEyeSlash } from "react-icons/fa";
 import { AuthContext } from "../../assets/Context/AuthContext";
 import { toast } from "react-toastify";
 import { Link, useNavigate } from "react-router";
+import { ThemeContext } from "../../assets/ThemeContext/TemeProvider";
 
 const SignUp = () => {
+
+  const {theme}=useContext(ThemeContext)
   const { createUserWithGoogle ,createUser,UpdateUserProfile} = useContext(AuthContext);
 
   const [error, setError] = useState("");
@@ -66,7 +69,7 @@ const SignUp = () => {
   };
 
   return (
-    <div className="w-full  bg-red-100">
+    <div className={`w-full ${theme==="dark"?"bg-gray-700":"bg-red-100"}`}>
       <div className="md:w-[60%] py-15 md:mx-auto w-full flex items-center justify-center">
         <div className="lg:w-1/2 w-11/12 p-2 bg-gray-900 h-[620px] rounded-2xl lg:rounded-none lg:rounded-l-2xl">
           <div className="w-full text-center py-5">
