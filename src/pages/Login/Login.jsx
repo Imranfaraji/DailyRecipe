@@ -60,6 +60,7 @@ const Login = () => {
   };
   return (
     <div className={`w-full ${theme==="dark"?"bg-gray-700":"bg-red-100"}`}>
+      <title>LogIn</title>
       <div className="md:w-[60%] py-15 md:mx-auto w-full flex items-center justify-center">
         <div className="hidden lg:flex bg-[url('https://i.ibb.co/h1x6sGV9/victoria-shes-UC0-HZd-Uit-WY-unsplash.jpg')] w-1/2 h-[500px] rounded-l-2xl bg-cover bg-center bg-norepeat"></div>
 

@@ -11,11 +11,13 @@ import AddRecipe from "../../pages/AddRecipe/AddRecipe";
 import MyRecipe from "../../pages/MyRecipe/MyRecipe";
 import PrivetRouter from "./PrivetRouter";
 import ResetPass from "../../pages/ResetPass/ResetPass";
+import Error from "../ErrorElement/Error";
 
  export const router = createBrowserRouter([
     {
       path: "/",
       element: <Root></Root>,
+      errorElement:<Error></Error>,
       children:[
         {
           index:true,

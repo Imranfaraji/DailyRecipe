@@ -1,0 +1,29 @@
+[
+    {
+      "id": 1,
+      "title": "Power Up Your Mornings: 5 Quick and Healthy Breakfast Ideas",
+      "tag": "Featured",
+      "category": "Breakfast",
+      "reading_time": "5 mins Read",
+      "comments": "8 Comments",
+      "image": "power-up-breakfast.jpg"
+    },
+    {
+      "id": 2,
+      "title": "Master Knife Skills for Effortless Cooking Prep",
+      "tag": "Trending",
+      "category": "Cooking Skills",
+      "reading_time": "7 mins Read",
+      "comments": "12 Comments",
+      "image": "knife-skills.jpg"
+    },
+    {
+      "id": 3,
+      "title": "Savor Every Bite: A Celebration of Pizza Moments",
+      "tag": "Popular",
+      "category": "Pizza",
+      "reading_time": "6 mins Read",
+      "comments": "27 Comments",
+      "image": "pizza-moments.jpg"
+    }
+  ]
