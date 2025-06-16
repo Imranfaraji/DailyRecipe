@@ -1,12 +1,12 @@
 [
     {
       "id": 1,
-      "title": "Power Up Your Mornings: 5 Quick and Healthy Breakfast Ideas",
+      "title": " 5 Quick and Healthy Breakfast Ideas",
       "tag": "Featured",
       "category": "Breakfast",
       "reading_time": "5 mins Read",
       "comments": "8 Comments",
-      "image": "power-up-breakfast.jpg"
+      "image": "https://i.ibb.co/MDCT15dB/pexels-ahimsa-32521274.jpg"
     },
     {
       "id": 2,
@@ -15,7 +15,7 @@
       "category": "Cooking Skills",
       "reading_time": "7 mins Read",
       "comments": "12 Comments",
-      "image": "knife-skills.jpg"
+      "image": "https://i.ibb.co/jvj9KcPf/pexels-nabeel-tahir-1244722-32533795.jpg"
     },
     {
       "id": 3,
@@ -24,6 +24,6 @@
       "category": "Pizza",
       "reading_time": "6 mins Read",
       "comments": "27 Comments",
-      "image": "pizza-moments.jpg"
+      "image": "https://i.ibb.co/cRWsGtL/pexels-duartefotografia-32538759.jpg"
     }
   ]

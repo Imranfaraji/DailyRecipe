@@ -4,14 +4,14 @@ import JournalCard from './JournalCard';
 
 const Journal = () => {
     const {theme}=useContext(ThemeContext)
-    const [journal ,setJournal]=useState('')
+    const [journal ,setJournal]=useState([])
     useEffect(()=>{
           fetch('./journal.json')
           .then(res=>res.json())
           .then(data=>setJournal(data))
     },[setJournal])
 
-    console.log(journal)
+    
 
 
     return (
@@ -26,7 +26,7 @@ const Journal = () => {
                 </p>
             </div>
 
-            <div>
+            <div className='flex items-center justify-between gap-2 mt-10 flex-col md:flex-row'>
                 {
                     journal.map(jour=><JournalCard key={jour.id} jour={jour}></JournalCard>)
                 }

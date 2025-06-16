@@ -1,4 +1,4 @@
-import React, { useContext } from "react";
+import React, { useContext, useState } from "react";
 import { AuthContext } from "../../assets/Context/AuthContext";
 import { Link,  NavLink } from "react-router";
 
@@ -9,6 +9,7 @@ import { ThemeContext } from "../../assets/ThemeContext/TemeProvider";
 
 
 const Nav = () => {
+  const [showName,setShowName]=useState(false)
   const {user,handlesignOut} = useContext(AuthContext);
   const{theme,toggleTheme}=useContext(ThemeContext)
 
@@ -17,6 +18,8 @@ const Nav = () => {
       toast.error('signOut successfully')
     })
   }
+
+  console.log(user)
 
   return (
     <div className="w-full bg-gray-900   shadow-sm">
@@ -156,11 +159,11 @@ const Nav = () => {
             {(user && user.email) ? (
               <div className="space-x-2 flex items-center">
                 <div className="avatar">
-                  <div className="ring-primary ring-offset-base-100 w-10 h-10 rounded-full ring-2 ring-offset-2">
+                  <div onClick={()=>setShowName(!showName)} className="ring-primary ring-offset-base-100 w-10 cursor-pointer h-10 rounded-full ring-2 ring-offset-2">
                     <img src={user.photoURL} />
                   </div>
                 </div>
-                <button onClick={handeleSignOut} className="btn bg-red-500 text-white border-none text-sm font-bold ">LogOut</button>
+                
               </div>
             ) : (
               <div className="space-x-2 flex items-center">
@@ -170,7 +173,21 @@ const Nav = () => {
             )}
           </div>
         </div>
+
+        
       </nav>
+
+     {
+      user&& <div className={`bg-white z-50 px-3 rounded-lg shadow  py-5 absolute ${showName?'right-10 -mt-1 ':'-top-96'}`}>
+
+          <h1 className="mb-2 text-sm font-bold">
+            {user.displayName}
+          </h1>
+
+          <button onClick={handeleSignOut} className="btn bg-red-500 text-white border-none text-sm font-bold ">LogOut</button>
+
+        </div>
+     }
     </div>
   );
 };
