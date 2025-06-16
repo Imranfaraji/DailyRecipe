@@ -12,6 +12,9 @@ import MyRecipe from "../../pages/MyRecipe/MyRecipe";
 import PrivetRouter from "./PrivetRouter";
 import ResetPass from "../../pages/ResetPass/ResetPass";
 import Error from "../ErrorElement/Error";
+import Loading from "../Loading/Loading";
+import Details from "../../pages/AllRecipe/Details";
+
 
  export const router = createBrowserRouter([
     {
@@ -30,7 +33,9 @@ import Error from "../ErrorElement/Error";
 
         {
           path:'/allrecipe',
-          Component:AllRecipe
+          loader:()=>fetch('https://recipe-book-app-server-fawn.vercel.app/recipes'),
+          Component:AllRecipe,
+          HydrateFallback:Loading
         },
         {
           path:'/addrecipe',
@@ -43,6 +48,11 @@ import Error from "../ErrorElement/Error";
         {
           path:'/resetpass',
           Component:ResetPass
+        },
+        {
+          path:'/allrecipe/:id',
+          loader:({params})=>fetch(`https://recipe-book-app-server-fawn.vercel.app/recipes/${params.id}`),
+          element:<Details></Details>
         }
       ]
     },
