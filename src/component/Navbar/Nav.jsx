@@ -19,7 +19,7 @@ const Nav = () => {
     })
   }
 
-  console.log(user)
+  
 
   return (
     <div className="w-full bg-gray-900   shadow-sm">

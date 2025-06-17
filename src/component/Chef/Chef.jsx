@@ -5,7 +5,7 @@ import { Link } from 'react-router';
 const Chef = () => {
     const {theme}=useContext(ThemeContext)
     return (
-        <div className={`w-full py-10 ${theme==="dark"?"bg-gray-800":"bg-white"}`}>
+        <div className={`w-full py-10 ${theme==="dark"?"bg-gray-700":"bg-gray-50"}`}>
             <div className='md:w-11/12 md:mx-auto w-full px-2 md:px-0 flex flex-col md:flex-row items-center justify-between gap-2'>
                   
                   <div className='relative h-[450px] md:h-96 md:w-[48%] w-full rounded-2xl'>

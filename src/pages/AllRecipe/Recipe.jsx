@@ -19,10 +19,10 @@ const Recipe = ({recipe}) => {
           {recipe.instructions}
         </p>
         <div className="flex items-center justify-between ">
-            <div className="py-2 px-3 border-2 border-red-500 rounded-2xl">
+            <div className="py-1 px-2 border-1 text-sm border-red-500 rounded-2xl">
                 <p className="text-sm font-bold">p.Time: {recipe.prepTime} mins</p>
             </div>
-          <Link className="btn btn-primary" to={`/allrecipe/${recipe._id}`}>Details</Link>
+          <Link className="btn text-sm border-none bg-red-500 text-white" to={`/allrecipe/${recipe._id}`}>See Details</Link>
         </div>
       </div>
     </div>

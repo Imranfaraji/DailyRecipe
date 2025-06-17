@@ -5,7 +5,7 @@ import { ThemeContext } from "../../assets/ThemeContext/TemeProvider";
 const Banner = () => {
   const {theme}=useContext(ThemeContext)
   return (
-    <div className={`w-full flex items-center justify-center py-10 ${theme==="dark"?'bg-gray-700 text-white':'bg-red-100 text-red-600'}`}>
+    <div className={`w-full flex items-center justify-center py-10 ${theme==="dark"?'bg-gray-800 text-white':'bg-red-100 text-red-600'}`}>
       <div className="carousel w-full md:w-11/12">
         <div
           id="slide1"

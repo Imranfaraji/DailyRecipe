@@ -24,7 +24,9 @@ import Details from "../../pages/AllRecipe/Details";
       children:[
         {
           index:true,
-           Component:Home
+          loader:()=>fetch('https://recipe-book-app-server-fawn.vercel.app/toprecipe'),
+           Component:Home,
+           HydrateFallback:Loading
         },
 
         {path:'/login',Component:Login},
@@ -52,7 +54,8 @@ import Details from "../../pages/AllRecipe/Details";
         {
           path:'/allrecipe/:id',
           loader:({params})=>fetch(`https://recipe-book-app-server-fawn.vercel.app/recipes/${params.id}`),
-          element:<Details></Details>
+          element:<PrivetRouter><Details></Details></PrivetRouter>,
+          HydrateFallback:Loading
         }
       ]
     },
