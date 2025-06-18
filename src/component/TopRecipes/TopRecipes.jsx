@@ -1,5 +1,6 @@
 import React, { useContext } from 'react';
 import { ThemeContext } from '../../assets/ThemeContext/TemeProvider';
+import TopRecipe from './TopRecipe';
 
 const TopRecipes = ({topRecipes}) => {
     const {theme}=useContext(ThemeContext)
@@ -14,6 +15,14 @@ const TopRecipes = ({topRecipes}) => {
                     Discover the most popular recipes loved by our community. Try them out and get insired!
                 </p>
             </div>
+
+            <div className='grid md:grid-cols-2 lg:grid-cols-3 grid-cols-1 items-center justify-center gap-2 mt-10'>
+            
+                                {
+                                    topRecipes.map(recipe=><TopRecipe key={recipe._id} recipe={recipe}></TopRecipe>)
+                                }
+            
+                               </div>
 
             
 

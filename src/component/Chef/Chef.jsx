@@ -10,13 +10,13 @@ const Chef = () => {
                   
                   <div className='relative h-[450px] md:h-96 md:w-[48%] w-full rounded-2xl'>
 
-                  <div className='w-full h-full bg-[url("https://i.ibb.co/VYgpRKyY/pexels-lum3n-44775-1028599.jpg")] bg-cover bg-center bg-no-repeat rounded-2xl'>
+                  <div className='w-full h-full bg-[url("https://i.ibb.co/Pvwp7Fpq/pexels-anntarazevich-6937476.jpg")] bg-cover bg-center bg-no-repeat rounded-2xl'>
 
                   </div>
 
                   <div className='absolute inset-0 bg-black opacity-20 rounded-2xl'></div>
 
-                  <div className='absolute inset-0 w-1/2 px-2 py-10 space-y-2 text-red-700 '>
+                  <div className='absolute inset-0 w-1/2 px-2 py-10 space-y-2 text-white '>
 
                     <h1 className='font-bold text-2xl'>Learn Form the best and create culinary magic at home.</h1>
 
