@@ -2,9 +2,11 @@ import React, { useContext } from "react";
 import { MdDelete, MdEdit } from "react-icons/md";
 import { toast } from "react-toastify";
 import { AuthContext } from "../../assets/Context/AuthContext";
+import { useNavigate } from "react-router";
 
 const Mr = ({ mr }) => {
   const {myRecipe,setMyRecipe}=useContext(AuthContext)
+  const navigate=useNavigate()
   const {
     cuisine,
     category,
@@ -27,6 +29,43 @@ const Mr = ({ mr }) => {
         toast.success("Recipe Deleted successfully!")
         const remainingRecipe=myRecipe.filter(myRes=> myRes._id!==_id)
         setMyRecipe(remainingRecipe)
+      }
+    })
+   }
+
+   const handleUpdate=e=>{
+    e.preventDefault()
+
+    const form=e.target;
+     const title=form.title.value;
+    const image=form.image.value;
+    const ingredients=form.ingredients.value.split(",");
+    const instructions =form.instructions.value;
+    const cuisine=form.cuisine.value;
+    const prepTime=parseInt(form.preparationTime.value)
+    const category=form.categories.value
+
+    const updatRecipe={
+      image,title,ingredients,instructions,cuisine,prepTime,category,
+      
+    }
+    
+    
+
+    fetch(`https://recipe-book-app-server-fawn.vercel.app/recipes/${_id}`,{
+      method:"PUT",
+      headers:{
+        'content-type':"application/json",
+        
+      },
+      body:JSON.stringify(updatRecipe)
+    }).then(res=>res.json())
+    .then(data=>{
+      if(data.modifiedCount){
+        toast.success('recipe update successfully!')
+        document.getElementById('my_modal_3').close()
+        navigate('/myrecipe')
+        
       }
     })
    }
@@ -83,7 +122,7 @@ const Mr = ({ mr }) => {
 
           <div className="flex md:flex-col flex-row items-center justify-center gap-1 mb-4 md:mb-0">
 
-            <button className="btn bg-red-600 text-white border-none">
+            <button onClick={()=>document.getElementById('my_modal_3').showModal()} className="btn bg-red-600 text-white border-none">
                 <MdEdit size={30} />
 
             </button>
@@ -96,6 +135,98 @@ const Mr = ({ mr }) => {
           </div>
         </div>
       </div>
+
+          {/* You can open the modal using document.getElementById('ID').showModal() method */}
+
+<dialog id="my_modal_3" className="modal">
+  <div className="modal-box">
+    <form method="dialog">
+      {/* if there is a button in form, it will close the modal */}
+      <button className="btn btn-sm btn-circle btn-ghost absolute right-2 top-2">✕</button>
+    </form>
+
+    
+    
+         <form  onSubmit={handleUpdate} className="space-y-4">
+               <label className="label" htmlFor="Photo URL">Photo URL</label>
+               <input
+               type="text" 
+               name="image"
+               placeholder="Photo URL"
+               className="w-full input input-bordered"
+               defaultValue={image}
+               />
+               
+               <label className="label" htmlFor="title">Title</label>
+               <input
+               type="text" 
+               name="title"
+               placeholder="Title"
+               className="w-full input input-bordered"
+               defaultValue={title}
+               />
+
+               <label className="label" >Ingredients </label>
+               <textarea
+                name="ingredients"
+                placeholder="Ingredients" 
+                className="w-full  input-bordered"
+                defaultValue={ingredients}
+               
+               ></textarea>
+
+               <label className="label" >Instructions</label>
+               <textarea
+                name="instructions"
+                placeholder="Cooking Instructions" 
+                className="w-full  input-bordered"
+                defaultValue={instructions}
+               
+               ></textarea>
+
+               <label className="label" htmlFor="Cuisine">Cuisine Type</label>
+               <select 
+               name="cuisine" 
+               className="w-full input input-bordered"
+               defaultValue={cuisine}
+               
+               >
+                <option value="" >{cuisine}</option>
+                <option >Italian</option>
+                <option >Mexican</option>
+                
+                <option >Indian</option>
+                <option >Chinese</option>
+
+                <option >Others</option>
+
+               </select>
+
+               <label className="label" htmlFor="Preparation">Preparation Time</label>
+               <input
+               type="number" 
+               name="preparationTime"
+               placeholder="Preparation Time"
+               className="w-full input input-bordered"
+               defaultValue={prepTime}
+               />
+
+               <label className="label" htmlFor="Catagory">Category</label>
+               <div>
+                {["Breakfast","Lunch","Dinner","Dessert","Vegan"].map(cat=><label key={cat} className="flex items-center gap-2">
+                      <input type="radio" name="categories"  defaultValue={cat}/>
+                      {cat}
+                </label>)}
+               </div>
+
+               <button type="submit" className="btn border-none w-full mt-4 bg-red-600 text-white text-sm font-bold">Update Recipe</button>
+
+          </form>
+
+
+  </div>
+</dialog>
+
     </div>
   );
 };
