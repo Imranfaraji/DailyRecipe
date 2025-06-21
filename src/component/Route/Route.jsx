@@ -45,7 +45,9 @@ import Details from "../../pages/AllRecipe/Details";
         },
         {
           path:'myrecipe',
-           element:<PrivetRouter><MyRecipe></MyRecipe></PrivetRouter>
+          loader:()=>fetch('https://recipe-book-app-server-fawn.vercel.app/recipes'),
+           element:<PrivetRouter><MyRecipe></MyRecipe></PrivetRouter>,
+           HydrateFallback:Loading
         },
         {
           path:'/resetpass',

@@ -8,6 +8,7 @@ import { auth } from "../../firebase/firebase.init";
 const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [myRecipe,setMyRecipe]=useState([])
 
   const [email,setEmail]=useState('')
 
@@ -63,7 +64,9 @@ const AuthProvider = ({ children }) => {
     setEmail,
     handleResetPassword,
     createUser,
-    UpdateUserProfile
+    UpdateUserProfile,
+    setMyRecipe,
+    myRecipe
   };
 
   return (
