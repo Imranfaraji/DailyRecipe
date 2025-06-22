@@ -1,11 +1,12 @@
 import React, { useContext } from 'react';
 import { ThemeContext } from '../../assets/ThemeContext/TemeProvider';
 import TopRecipe from './TopRecipe';
+import { Link } from 'react-router';
 
 const TopRecipes = ({topRecipes}) => {
     const {theme}=useContext(ThemeContext)
     return (
-         <div className={`w-full py-10 ${theme==='dark'?'bg-gray-800 text-white':'bg-red-100'}`}>
+         <div className={`w-full py-10  ${theme==='dark'?'bg-gray-800 text-white':'bg-red-100'}`}>
 
             <div className='w-full md:w-11/12 md:mx-auto px-2 md:px-0'>
 
@@ -25,6 +26,11 @@ const TopRecipes = ({topRecipes}) => {
                                </div>
 
             
+
+            </div>
+
+            <div className='w-full text-center'>
+                <Link className='btn mt-4 bg-red-600 texy-sm font-bold border-none text-white' to={'/allrecipe'}>View All</Link>
 
             </div>
             

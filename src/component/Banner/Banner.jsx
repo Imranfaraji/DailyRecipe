@@ -1,6 +1,7 @@
 import React, { useContext } from "react";
 import { Link } from "react-router";
 import { ThemeContext } from "../../assets/ThemeContext/TemeProvider";
+import { Typewriter } from "react-simple-typewriter";
 
 const Banner = () => {
   const {theme}=useContext(ThemeContext)
@@ -13,7 +14,20 @@ const Banner = () => {
         >
           <div className="space-y-2 text-center md:text-start p-2 md:p-0 ">
             <h1 className=" text-3xl font-extrabold italic">
-              Discover New Recipe Every Day
+              
+              <span>
+                <Typewriter
+
+                words={['Discover  New Recipe Everyday']}
+                loop={true}
+                cursor
+                cursorStyle="|"
+                typeSpeed={70}
+                deleteSpeed={50}
+                delaySpeed={1500}
+                
+                ></Typewriter>
+              </span>
             </h1>
             <p className="font-bold text-sm t">
               Explore unique Cuisines and add you own signature dishes.
@@ -50,7 +64,20 @@ const Banner = () => {
         >
           <div className="space-y-2 text-center md:text-start p-2 md:p-0 ">
             <h1 className=" text-3xl font-extrabold italic">
-              Share Your Cooking Passion
+             
+              <span>
+                <Typewriter
+
+                words={['Share Your Cooking Passion']}
+                loop={true}
+                cursor
+                cursorStyle="|"
+                typeSpeed={70}
+                deleteSpeed={50}
+                delaySpeed={1500}
+                
+                ></Typewriter>
+                </span>
             </h1>
             <p className="font-bold text-sm t">
               Join a vibrant food-lover commiunity and inspire others
@@ -87,7 +114,22 @@ const Banner = () => {
         >
           <div className="space-y-2 text-center md:text-start p-2 md:p-0 ">
             <h1 className=" text-3xl font-extrabold italic">
-               Cook, Click & Inspire
+               
+               
+               <span>
+                <Typewriter
+
+                words={['Cook, Click & Inspire']}
+                loop={true}
+                cursor
+                cursorStyle="|"
+                typeSpeed={70}
+                deleteSpeed={50}
+                delaySpeed={1500}
+                
+                ></Typewriter>
+                </span>
+
             </h1>
             <p className="font-bold text-sm t">
               Make your food famous with just one click.
@@ -125,6 +167,22 @@ const Banner = () => {
           <div className="space-y-2 text-center md:text-start p-2 md:p-0 ">
             <h1 className=" text-3xl font-extrabold italic">
               Share Your Cooking Passion
+
+
+              <span>
+                <Typewriter
+
+                words={['Share Your Cooking Passion']}
+                loop={true}
+                cursor
+                cursorStyle="|"
+                typeSpeed={70}
+                deleteSpeed={50}
+                delaySpeed={1500}
+                
+                ></Typewriter>
+                </span>
+
             </h1>
             <p className="font-bold text-sm t">
               Join a vibrant food-lover commiunity and inspire others

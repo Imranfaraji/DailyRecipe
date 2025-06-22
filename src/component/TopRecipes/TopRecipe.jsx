@@ -1,13 +1,15 @@
 import React, { useContext } from 'react';
 import { ThemeContext } from '../../assets/ThemeContext/TemeProvider';
 import { Link } from 'react-router';
+import { Slide } from 'react-awesome-reveal';
 
 const TopRecipe = ({recipe}) => {
     const {image, title, cuisine, likeCount}=recipe
     const {theme}=useContext(ThemeContext)
     
     return (
-        <div className={`card ${theme==='dark'?'bg-gray-500 text-white':'bg-base-100'}  shadow-sm`}>
+        <Slide direction='left' delay={800} triggerOnce>
+          <div className={`card ${theme==='dark'?'bg-gray-500 text-white':'bg-base-100'}  shadow-sm`}>
       <figure>
         <img className="w-full md:h-60 h-90"
           src={image}
@@ -20,13 +22,14 @@ const TopRecipe = ({recipe}) => {
           Cuisine Type: {cuisine}
         </p>
         <div className="flex items-center justify-between ">
-            <div className="py-1 px-2 border-1 text-sm border-red-500 rounded-2xl">
+            <div className="py-1 px-2 border text-sm border-red-500 rounded-2xl">
                 <p className="text-sm font-bold">Like: {likeCount} </p>
             </div>
           <Link className="btn text-sm border-none bg-red-500 text-white" to={`/allrecipe/${recipe._id}`}>See Details</Link>
         </div>
       </div>
     </div>
+        </Slide>
     );
 };
 

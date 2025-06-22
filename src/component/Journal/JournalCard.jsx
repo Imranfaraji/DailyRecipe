@@ -1,10 +1,12 @@
 import React, { useContext } from 'react';
 import { ThemeContext } from '../../assets/ThemeContext/TemeProvider';
+import { Slide } from 'react-awesome-reveal';
 
 const JournalCard = ({jour}) => {
     const {theme}=useContext(ThemeContext)
     return (
-        <div className={`card md:w-96 w-full ${theme==='dark'?'bg-gray-600 text-white':'bg-gray-50'}  shadow-sm`}>
+        <Slide direction='right' delay={800} triggerOnce>
+          <div className={`card md:w-96 w-full ${theme==='dark'?'bg-gray-600 text-white':'bg-gray-50'}  shadow-sm`}>
   <figure>
     <img className='w-full md:h-60 h-72'
       src={jour.image}
@@ -22,6 +24,7 @@ const JournalCard = ({jour}) => {
     </div>
   </div>
 </div>
+        </Slide>
     );
 };
 

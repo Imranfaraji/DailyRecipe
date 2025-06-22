@@ -57,7 +57,7 @@ const AddRecipe = () => {
 
         <div className="mt-20">
           <form onSubmit={handleAddRecipe} className="space-y-4">
-               <label className="label" htmlFor="Photo URL">Photo URL</label>
+               <label className="label text-lg font-bold" htmlFor="Photo URL">Photo URL</label>
                <input
                type="text" 
                name="image"
@@ -66,7 +66,7 @@ const AddRecipe = () => {
                required
                />
                
-               <label className="label" htmlFor="title">Title</label>
+               <label className="label text-lg font-bold" htmlFor="title">Title</label>
                <input
                type="text" 
                name="title"
@@ -75,25 +75,25 @@ const AddRecipe = () => {
                required
                />
 
-               <label className="label" htmlFor="Photo URL">Ingredients </label>
+               <label className="label text-lg font-bold" htmlFor="Photo URL">Ingredients </label>
                <textarea
                 name="ingredients"
                 placeholder="Ingredients" 
-                className="w-full  input-bordered"
+                className="w-full input input-bordered"
                 required
                
                ></textarea>
 
-               <label className="label" >Instructions</label>
+               <label className="label text-lg font-bold" >Instructions</label>
                <textarea
                 name="instructions"
                 placeholder="Cooking Instructions" 
-                className="w-full  input-bordered"
+                className="w-full input input-bordered"
                 required
                
                ></textarea>
 
-               <label className="label" htmlFor="Cuisine">Cuisine Type</label>
+               <label className="label text-lg font-bold" htmlFor="Cuisine">Cuisine Type</label>
                <select 
                name="cuisine" 
                className="w-full input input-bordered"
@@ -110,7 +110,7 @@ const AddRecipe = () => {
 
                </select>
 
-               <label className="label" htmlFor="Preparation">Preparation Time</label>
+               <label className="label text-lg font-bold" htmlFor="Preparation">Preparation Time</label>
                <input
                type="number" 
                name="preparationTime"
@@ -119,7 +119,7 @@ const AddRecipe = () => {
                required
                />
 
-               <label className="label" htmlFor="Catagory">Category</label>
+               <label className="label text-lg font-bold" htmlFor="Catagory">Category</label>
                <div>
                 {["Breakfast","Lunch","Dinner","Dessert","Vegan"].map(cat=><label key={cat} className="flex items-center gap-2">
                       <input type="radio" name="categories" required value={cat}/>

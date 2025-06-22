@@ -1,12 +1,14 @@
 import React, { useContext } from "react";
 import { ThemeContext } from "../../assets/ThemeContext/TemeProvider";
 import { Link } from "react-router";
+import { Slide } from "react-awesome-reveal";
 
 const Recipe = ({recipe}) => {
 
     const {theme}=useContext(ThemeContext)
   return (
-    <div className={`card ${theme==='dark'?'bg-gray-500 text-white':'bg-base-100'}  shadow-sm`}>
+    <Slide direction="bottom" delay={800} triggerOnce>
+      <div className={`card ${theme==='dark'?'bg-gray-500 text-white':'bg-base-100'}  shadow-sm`}>
       <figure>
         <img className="w-full md:h-60 h-90"
           src={recipe.image}
@@ -26,6 +28,7 @@ const Recipe = ({recipe}) => {
         </div>
       </div>
     </div>
+    </Slide>
   );
 };
 

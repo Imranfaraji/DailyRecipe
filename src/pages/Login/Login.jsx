@@ -4,71 +4,75 @@ import { Link, useLocation, useNavigate } from "react-router";
 import { AuthContext } from "../../assets/Context/AuthContext";
 import { toast } from "react-toastify";
 import { ThemeContext } from "../../assets/ThemeContext/TemeProvider";
+import { Slide } from "react-awesome-reveal";
 
 const Login = () => {
-
-  const {theme}=useContext(ThemeContext)
+  const { theme } = useContext(ThemeContext);
   const [showPass, setShowPass] = useState(false);
-  const { createUserWithGoogle,handleLoginWithEmailPass ,setEmail} = useContext(AuthContext);
+  const { createUserWithGoogle, handleLoginWithEmailPass, setEmail } =
+    useContext(AuthContext);
   const [error, setError] = useState("");
   const navigate = useNavigate();
   const location = useLocation();
 
- 
- 
-
-  const resetPass=(e)=>{
+  const resetPass = (e) => {
     e.preventDefault();
 
-    const emailValue=document.getElementById('email')?.value;
-        setError("")
-     if(!emailValue){
-      setError("plase provide your email")
-      
-     }else{
-      navigate('/resetpass')
-      setEmail(emailValue)
-     }
-  }
+    const emailValue = document.getElementById("email")?.value;
+    setError("");
+    if (!emailValue) {
+      setError("plase provide your email");
+    } else {
+      navigate("/resetpass");
+      setEmail(emailValue);
+    }
+  };
 
-
-  const handleLogin=(e)=>{
-   e.preventDefault();
-   const email=e.target.email.value
-   const password=e.target.password.value;
-    setError("")
-   handleLoginWithEmailPass(email,password).then(()=>{
-    toast.success("Successfully login!")
-     navigate(location?.state || "/");
-   }).catch(error=>{
-    setError(error.message);
-   })
-  }
-
-  const handleUserWithGoogle = () => {
-    setError("")
-    createUserWithGoogle()
+  const handleLogin = (e) => {
+    e.preventDefault();
+    const email = e.target.email.value;
+    const password = e.target.password.value;
+    setError("");
+    handleLoginWithEmailPass(email, password)
       .then(() => {
-        toast.success("LogIn successfully!")
-        
+        toast.success("Successfully login!");
         navigate(location?.state || "/");
       })
       .catch((error) => {
-        
+        setError(error.message);
+      });
+  };
+
+  const handleUserWithGoogle = () => {
+    setError("");
+    createUserWithGoogle()
+      .then(() => {
+        toast.success("LogIn successfully!");
+
+        navigate(location?.state || "/");
+      })
+      .catch((error) => {
         setError(error.message);
       });
   };
   return (
-    <div className={`w-full ${theme==="dark"?"bg-gray-700":"bg-red-100"}`}>
+    <div
+      className={`w-full ${theme === "dark" ? "bg-gray-700" : "bg-red-100"}`}
+    >
       <title>LogIn</title>
       <div className="md:w-[60%] py-15 md:mx-auto w-full flex items-center justify-center">
-        <div className="hidden lg:flex bg-[url('https://i.ibb.co/h1x6sGV9/victoria-shes-UC0-HZd-Uit-WY-unsplash.jpg')] w-1/2 h-[500px] rounded-l-2xl bg-cover bg-center bg-norepeat"></div>
+        
+          <div className="hidden lg:flex bg-[url('https://i.ibb.co/h1x6sGV9/victoria-shes-UC0-HZd-Uit-WY-unsplash.jpg')] w-1/2 h-[500px] rounded-l-2xl bg-cover bg-center bg-norepeat"></div>
+        
 
         <div className="lg:w-1/2 w-11/12 p-2 bg-gray-900 h-[500px] rounded-2xl lg:rounded-none lg:rounded-r-2xl">
           <div className="w-full text-center py-5">
             <h1 className="text-2xl font-extrabold text-white">LogIn Now!</h1>
           </div>
-          <form onSubmit={handleLogin} className=" flex flex-col gap-3 text-white ">
+          <form
+            onSubmit={handleLogin}
+            className=" flex flex-col gap-3 text-white "
+          >
             <label className=" text-sm font-bold text-white">Email</label>
             <input
               id="email"
@@ -97,15 +101,20 @@ const Login = () => {
             </div>
 
             <div>
-              {
-                error? <div className="text-center text-red-600 text-sm font-medium">
+              {error ? (
+                <div className="text-center text-red-600 text-sm font-medium">
                   <p>{error}</p>
-                </div>:""
-              }
+                </div>
+              ) : (
+                ""
+              )}
             </div>
 
             <div>
-              <a onClick={resetPass} className="link text-sm font-bold link-hover">
+              <a
+                onClick={resetPass}
+                className="link text-sm font-bold link-hover"
+              >
                 Forgot password?
               </a>
             </div>
